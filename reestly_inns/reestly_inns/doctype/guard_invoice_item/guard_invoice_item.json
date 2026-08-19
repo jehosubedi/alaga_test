@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-19 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "guard",
+  "client",
+  "rate_card",
+  "billing_frequency",
+  "base_amount",
+  "shift_premium",
+  "overtime_hours",
+  "overtime_amount",
+  "flagged_review",
+  "total"
+ ],
+ "fields": [
+  {
+   "fieldname": "guard",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Guard",
+   "options": "Guard",
+   "reqd": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Client",
+   "options": "Security Client",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate_card",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Rate Card",
+   "options": "Guard Rate Card",
+   "reqd": 1
+  },
+  {
+   "fieldname": "billing_frequency",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Billing Frequency",
+   "options": "Daily\nWeekly\nMonthly"
+  },
+  {
+   "fieldname": "base_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Base Amount"
+  },
+  {
+   "fieldname": "shift_premium",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Shift Premium"
+  },
+  {
+   "fieldname": "overtime_hours",
+   "fieldtype": "Float",
+   "label": "Overtime Hours"
+  },
+  {
+   "fieldname": "overtime_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Overtime Amount"
+  },
+  {
+   "default": "0",
+   "description": "Guard has a pending disciplinary case. Requires manual review before invoicing.",
+   "fieldname": "flagged_review",
+   "fieldtype": "Check",
+   "label": "Flagged for Review"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-08-19 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Reestly Inns",
+ "name": "Guard Invoice Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

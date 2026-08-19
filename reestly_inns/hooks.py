@@ -8,18 +8,18 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "reestly_inns",
-# 		"logo": "/assets/reestly_inns/logo.png",
-# 		"title": "Reestly Inns",
-# 		"route": "/reestly_inns",
-# 		"has_permission": "reestly_inns.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "reestly_inns",
+		"logo": "/assets/reestly_inns/logo.png",
+		"title": "Reestly Inns",
+		"route": "/reestly_inns",
+		# "has_permission": "reestly_inns.api.permission.has_app_permission"
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -71,7 +71,8 @@ app_license = "mit"
 # website_generators = ["Web Page"]
 
 # automatically load and sync documents of this doctype from downstream apps
-# importable_doctypes = [doctype_1]
+# (doctypes under this app's module are synced via the `after_migrate` hook
+#  in reestly_inns/reestly_inns/install.py)
 
 # Jinja
 # ----------
@@ -86,7 +87,8 @@ app_license = "mit"
 # ------------
 
 # before_install = "reestly_inns.install.before_install"
-# after_install = "reestly_inns.install.after_install"
+after_install = "reestly_inns.reestly_inns.install.after_install"
+after_migrate = "reestly_inns.reestly_inns.install.after_migrate"
 
 # Uninstallation
 # ------------
@@ -138,34 +140,32 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Guard": {
+		"on_update": "reestly_inns.reestly_inns.billing_service.refresh_billing_ui",
+	},
+	"Guard Contract": {
+		"on_update": "reestly_inns.reestly_inns.billing_service.refresh_billing_ui",
+	},
+	"Discipline Case": {
+		"on_update": "reestly_inns.reestly_inns.billing_service.refresh_billing_ui",
+	},
+	"Compliance Document": {
+		"on_update": "reestly_inns.reestly_inns.billing_service.refresh_billing_ui",
+	},
+	"Guard Rate Card": {
+		"on_update": "reestly_inns.reestly_inns.billing_service.refresh_billing_ui",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"reestly_inns.tasks.all"
-# 	],
-# 	"daily": [
-# 		"reestly_inns.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"reestly_inns.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"reestly_inns.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"reestly_inns.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"daily": [
+		"reestly_inns.reestly_inns.billing_service.run_daily_alerts"
+	],
+}
 
 # Testing
 # -------
@@ -256,3 +256,5 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+website_route_rules = [{'from_route': '/reestlyinns/<path:app_path>', 'to_route': 'reestlyinns'},]

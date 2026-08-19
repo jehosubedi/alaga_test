@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-19 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "renewal_window_days",
+  "standard_hours_per_month"
+ ],
+ "fields": [
+  {
+   "default": "30",
+   "description": "Contracts expiring within this many days are flagged in renewal alerts and paused from billing unless renewal is confirmed.",
+   "fieldname": "renewal_window_days",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Renewal Window (Days)",
+   "reqd": 1
+  },
+  {
+   "default": "160",
+   "description": "Standard hours used to derive the hourly overtime rate from a monthly rate.",
+   "fieldname": "standard_hours_per_month",
+   "fieldtype": "Int",
+   "label": "Standard Hours per Month",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-08-19 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Reestly Inns",
+ "name": "Security Billing Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Finance",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
